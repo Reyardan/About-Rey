@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rey | Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f4f7fb, #e8eef5);
+      color: #1f2937;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0f766e, #22c55e, #4ade80);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      top: -150px;
+      right: -150px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      animation: fadeDown 1.2s ease;
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      opacity: 0.95;
+      animation: fadeUp 1.5s ease;
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #0f766e;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: 0.8s ease;
+    }
+
+    .card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .skills span {
+      display: inline-block;
+      margin: 8px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #0f766e;
+      color: #fff;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <span class="badge">CYBER SECURITY</span>
+    <h1>Halo, Saya Rey Ardan</h1>
+    <p>Ethical Hacking Learner & Cyber Security Enthusiast</p>
+  </div>
+</header>
+
+<section>
+  <h2>Tentang Saya</h2>
+  <div class="grid">
+    <div class="card">
+      <p>Saya adalah mahasiswa informatika yang memiliki minat besar di bidang keamanan siber, khususnya Bug Bounty dan pengujian keamanan web. Saya terbiasa belajar secara mandiri dan senang menganalisis celah keamanan secara legal.</p>
+    </div>
+    <div class="card">
+      <h3>Profil Singkat</h3>
+      <ul>
+        <li>Nama: Rey Ardan Maulana</li>
+        <li>Bidang: Cyber Security</li>
+        <li>Fokus: Bug Bounty</li>
+        <li>Status: Mahasiswa Informatika</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Keahlian</h2>
+  <div class="card skills">
+    <span>Linux</span>
+    <span>Networking</span>
+    <span>Bug Bounty</span>
+    <span>Web Security</span>
+    <span>XSS</span>
+    <span>NMAP</span>
+    <span>BURP SUITE</span>
+  </div>
+</section>
+
+<section>
+  <h2>Aktivitas & Proyek</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Bug Hunting</h3>
+      <p>Mencari dan menganalisis celah keamanan pada website melalui platform bug bounty secara etis.</p>
+    </div>
+    <div class="card">
+      <h3>Jaringan WiFi</h3>
+      <p>Instalasi dan manajemen jaringan WiFi .</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Kontak Saya</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Email</h3>
+      <p>ardanrey215@email.com</p>
+    </div>
+    <div class="card">
+      <h3>GitHub</h3>
+      <p>github.com/Reyardan</p>
+    </div>
+    <div class="card">
+      <h3>Instagram</h3>
+      <p>rey_4rdnn</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rey | Cyber Security Portfolio</p>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+      const top = card.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) {
+        card.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
